@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Icons</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .icon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .icon-item { text-align: center; }
+        canvas { border: 1px solid #ddd; border-radius: 10px; }
+        button { margin-top: 20px; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Generate PWA Icons</h1>
+    <p>Click each icon to download:</p>
+    <div class="icon-grid" id="iconGrid"></div>
+    
+    <script>
+        const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+        const iconGrid = document.getElementById('iconGrid');
+        
+        sizes.forEach(size => {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            canvas.id = `icon-${size}`;
+            
+            const ctx = canvas.getContext('2d');
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#007BFF');
+            gradient.addColorStop(1, '#00BFFF');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Border
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = size * 0.05;
+            ctx.strokeRect(size * 0.1, size * 0.1, size * 0.8, size * 0.8);
+            
+            // Checkmark
+            ctx.beginPath();
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = size * 0.1;
+            ctx.lineCap = 'round';
+            
+            ctx.moveTo(size * 0.3, size * 0.5);
+            ctx.lineTo(size * 0.45, size * 0.65);
+            ctx.lineTo(size * 0.7, size * 0.35);
+            ctx.stroke();
+            
+            const div = document.createElement('div');
+            div.className = 'icon-item';
+            
+            const link = document.createElement('a');
+            link.href = '#';
+            link.textContent = `Download ${size}x${size}`;
+            link.onclick = (e) => {
+                e.preventDefault();
+                const link = document.createElement('a');
+                link.download = `icon-${size}x${size}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            };
+            
+            div.appendChild(canvas);
+            div.appendChild(document.createElement('br'));
+            div.appendChild(link);
+            iconGrid.appendChild(div);
+        });
+    </script>
+</body>
+</html>
